@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
   spec.add_dependency 'asciidoctor', '~> 2.0'
   spec.add_dependency 'commonmarker', '~> 2.0'
-  spec.add_dependency 'kotoshu', '~> 1.0.8'
+  spec.add_dependency 'kotoshu', '~> 1.0.9'
   spec.add_dependency 'lint_roller', '~> 1.1'
   spec.add_dependency 'rdoc', '~> 8.1'
   spec.add_dependency 'rubocop', '~> 1.72', '>= 1.72.1'
