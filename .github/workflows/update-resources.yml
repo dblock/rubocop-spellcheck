@@ -51,7 +51,7 @@ jobs:
             next=$(gh api "repos/$GH_REPO/issues?state=all&per_page=1" --jq '.[0].number // 0')
             number=$((next + 1))
           fi
-          ruby -e 'p="CHANGELOG.md"; s=File.read(p); heading=s[/^### .+ \(Next\)$/] or abort "Missing Next changelog section"; s.sub!(heading, "#{heading}\n\n* [##{ARGV[0]}](https://github.com/#{ARGV[1]}/pull/#{ARGV[0]}): Update Kotoshu and bundled English spelling resources - [@github-actions](https://github.com/apps/github-actions)."); File.write(p,s)' "$number" "$GH_REPO"
+          ruby -e 'p="CHANGELOG.md"; s=File.read(p); entry="* [##{ARGV[0]}](https://github.com/#{ARGV[1]}/pull/#{ARGV[0]}): Update Kotoshu and bundled English spelling resources - [@github-actions](https://github.com/apps/github-actions).\n"; s.sub!(/^\* Your contribution here\.$/) { entry + $& } or abort "Missing changelog placeholder"; File.write(p,s)' "$number" "$GH_REPO"
       - name: Open or refresh maintenance PR
         if: steps.update.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
