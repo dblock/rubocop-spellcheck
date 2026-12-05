@@ -4,6 +4,7 @@
 
 * [#31](https://github.com/dblock/rubocop-spellcheck/pull/31): Add a logo combining RuboCop's unchanged helmet artwork with a pencil, including an editable composition and upstream license - [@dblock](https://github.com/dblock).
 * [#32](https://github.com/dblock/rubocop-spellcheck/pull/32): Update Kotoshu and bundled English spelling resources - [@github-actions](https://github.com/apps/github-actions).
+* [#33](https://github.com/dblock/rubocop-spellcheck/pull/33): Update `simplecov` to 1.3 and `peter-evans/create-pull-request` to 8.1.3 - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.2.0 (2026/10/21)
